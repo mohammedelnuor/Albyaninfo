@@ -105,10 +105,10 @@
     "titleProducts": "Products",
     "Email": "Email",
     "Phone": "Phone",
-    "email1": "Tasheed@albayaninte.com",
-    "phone1": "0558826509",
-    "phone2": "0506489999",
-    "phone3": "0595663615",
+    "email1": "example@albayan.com",
+    "phone1": "0000000000",
+    "phone2": "9999999999",
+    "phone3": "9999999999",
     "titleInfo": "Information",
     "ourProjects": "Projects ",
      "service1": "Hoarding Works",
@@ -120,7 +120,7 @@
     "Project": "Project",
     "AboutUs": "About Us",
     "Contact": "Contact",
-    "copyRight": "© 2025 Mohammed Alnour — Frontend Developer. All rights reserved."
+    "copyRight": "© 2025 Mohammed Alnour — All rights reserved."
   },
 
   "About" : {

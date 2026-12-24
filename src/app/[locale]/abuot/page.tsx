@@ -28,7 +28,9 @@ export default function About (){
         <div className=' container m-auto text-black'>
           <div className='flex flex-col-reverse justify-around gap-4 md:flex-row'>
             <div className='w-fit p-2 md:w-1/2 md:mt-36'>
-              <h1 className='text-3xl font-bold mb-3 '>{t("titleap")} </h1>
+              <h1 className="text-3xl font-bold mb-3 text-[#E58B72]">
+  {t("titleap")}
+</h1>
               <p className='text-sm md:text-base md:m-0 m-1 ' >  {t("abop")}</p>
             </div>
             <div className='w-fit p-2 md:w-1/3'>

@@ -31,8 +31,8 @@ export default function ContactForm() {
       setIsSubmitting(false);
       return;
     }
-    formData.append("access_key", "1dbba363-0a74-4fa1-8cd0-f75db59dde19");
-    formData.append("to", "Tasheed@albayaninte.com"); // Replace with your email
+    formData.append("access_key", "1dbba363-0a74-4fa1-8cd0-f75db5*******"); // put your access key here
+    formData.append("to", "example@albayan.com"); // Replace with your email
     formData.append("subject", "New message from contact form");
     formData.append("from_name", "Contact Form");
 

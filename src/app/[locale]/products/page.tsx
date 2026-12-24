@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Navbar from "@/app/components/Navbar";
 import Footar from "@/app/components/footar";
@@ -15,8 +15,8 @@ const projects = [
       "/images/ho 3.jpg",
       "/images/ho 4.jpg",
       "/images/ho 5.jpg",
-      "/images/ho 6.jpg"
-    ]
+      "/images/ho 6.jpg",
+    ],
   },
   {
     id: 2,
@@ -26,8 +26,8 @@ const projects = [
       "/images/t3.jpg",
       "/images/t4.jpg",
       "/images/t5.jpg",
-      "/images/t6.jpg"
-    ]
+      "/images/t6.jpg",
+    ],
   },
   {
     id: 3,
@@ -37,8 +37,8 @@ const projects = [
       "/images/financial3.jpg",
       "/images/financial4.jpg",
       "/images/financial5.jpg",
-      "/images/financial6.jpg"
-    ]
+      "/images/financial6.jpg",
+    ],
   },
   {
     id: 4,
@@ -48,8 +48,8 @@ const projects = [
       "/images/pr3.jpg",
       "/images/pr4.jpg",
       "/images/pr5.jpg",
-      "/images/pr6.jpg"
-    ]
+      "/images/pr6.jpg",
+    ],
   },
   {
     id: 5,
@@ -59,59 +59,125 @@ const projects = [
       "/images/m3.jpeg",
       "/images/m4.jpeg",
       "/images/m5.jpeg",
-      "/images/m6.jpeg"
-    ]
-  }
+      "/images/m6.jpeg",
+    ],
+  },
 ];
 
 export default function ProjectsPage() {
   const [selected, setSelected] = useState(0);
+  const [activeImage, setActiveImage] = useState(null);
+
   const t = useTranslations("projectsPage");
+  const currentProject = projects[selected];
+
+  useEffect(() => {
+    if (activeImage === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setActiveImage(null);
+      }
+
+      if (event.key === "ArrowRight") {
+        setActiveImage((prev) =>
+          prev === null
+            ? null
+            : (prev + 1) % projects[selected].images.length
+        );
+      }
+
+      if (event.key === "ArrowLeft") {
+        setActiveImage((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + projects[selected].images.length) %
+              projects[selected].images.length
+        );
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeImage, selected]);
+
+  const nextImage = () => {
+    setActiveImage((prev) =>
+      prev === null ? null : (prev + 1) % currentProject.images.length
+    );
+  };
+
+  const previousImage = () => {
+    setActiveImage((prev) =>
+      prev === null
+        ? null
+        : (prev - 1 + currentProject.images.length) %
+          currentProject.images.length
+    );
+  };
 
   return (
     <>
       <Navbar />
 
-      <div className="min-h-screen flex flex-col items-center bg-white font-sans">
-        <h1 className="text-3xl font-bold my-8 text-black">
-          <span className="text-orange-600">{t("title")}</span>
+      <div className="min-h-screen flex flex-col items-center bg-[#F4F5F0] font-sans px-4 py-10">
+        <h1 className="text-3xl md:text-4xl font-bold mb-10 text-center text-[#174C4F]">
+          {t("title")}
         </h1>
 
-        <div className="w-full max-w-7xl flex flex-col-reverse md:flex-row bg-gray-50 rounded-xl shadow-lg overflow-hidden">
-          {/* تفاصيل المشروع */}
-          <main className="flex-1 p-8 flex flex-col items-center">
-            <h2 className="text-2xl font-bold mb-4 text-blue-800">
-              {t(`projects.${projects[selected].id}.name`)}
+        <div className="w-full max-w-7xl flex flex-col-reverse md:flex-row bg-white rounded-2xl shadow-lg overflow-hidden">
+          <main className="flex-1 p-5 md:p-8 flex flex-col items-center min-w-0">
+            <h2 className="text-2xl md:text-3xl font-bold mb-5 text-center text-[#174C4F]">
+              {t(`projects.${currentProject.id}.name`)}
             </h2>
 
-            <p className="text-gray-700 text-lg text-left mb-6 max-w-2xl">
-              {t(`projects.${projects[selected].id}.description`)}
+            <p className="text-[#E58B72] text-base md:text-lg leading-8 text-left mb-8 w-full max-w-3xl">
+              {t(`projects.${currentProject.id}.description`)}
             </p>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 w-full max-w-4xl">
-              {projects[selected].images.map((img, i) => (
-                <Image
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
+              {currentProject.images.map((img, i) => (
+                <button
                   key={i}
-                  src={img}
-                  alt={`${t(`projects.${projects[selected].id}.name`)} صورة ${i + 1}`}
-                  width={700}
-                  height={700}
-                  className="rounded-lg shadow-md w-full h-40 object-contain bg-white border"
-                  priority={i === 0}
-                />
+                  type="button"
+                  onClick={() => setActiveImage(i)}
+                  aria-label={`عرض الصورة ${i + 1}`}
+                  className="w-full h-48 sm:h-52 md:h-56 p-2 bg-[#F4F5F0] rounded-xl border border-gray-200 cursor-pointer"
+                >
+                  <Image
+                    src={img}
+                    alt={`${t(`projects.${currentProject.id}.name`)} - ${i + 1}`}
+                    width={700}
+                    height={700}
+                    loading="lazy"
+                    className="w-full h-full object-contain rounded-lg"
+                  />
+                </button>
               ))}
             </div>
           </main>
 
-          {/* قائمة المشاريع */}
-          <aside className="md:w-1/4 w-full bg-blue-50 border-l border-gray-200 p-4 flex md:flex-col flex-row md:space-y-2 space-x-2 md:space-x-0 overflow-x-auto md:overflow-x-visible">
+          <aside className="w-full md:w-1/4 bg-[#F4F5F0] border-b md:border-b-0 md:border-l border-gray-200 p-4 flex flex-col gap-2">
             {projects.map((project, idx) => (
               <button
                 key={project.id}
-                className={`flex-1 md:flex-none md:w-full px-4 cursor-pointer py-2 rounded-lg text-left transition font-semibold text-blue-900 hover:bg-white focus:bg-white ${
-                  selected === idx ? "bg-blue-200 border-x-4 border-orange-700" : ""
+                type="button"
+                onClick={() => {
+                  setSelected(idx);
+                  setActiveImage(null);
+                }}
+                className={`w-full px-4 py-3 rounded-lg text-left font-semibold text-sm md:text-base cursor-pointer ${
+                  selected === idx
+                    ? "bg-[#174C4F] text-white"
+                    : "bg-white text-[#174C4F] border border-gray-200"
                 }`}
-                onClick={() => setSelected(idx)}
               >
                 {t(`projects.${project.id}.name`)}
               </button>
@@ -119,6 +185,63 @@ export default function ProjectsPage() {
           </aside>
         </div>
       </div>
+
+      {activeImage !== null && (
+        <div
+          className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center p-4"
+          onClick={() => setActiveImage(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setActiveImage(null)}
+            aria-label="إغلاق"
+            className="absolute top-5 right-5 z-20 w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center text-3xl font-bold cursor-pointer"
+          >
+            ×
+          </button>
+
+          <div
+            className="relative w-full h-[75vh] max-w-6xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <Image
+              src={currentProject.images[activeImage]}
+              alt={`${t(`projects.${currentProject.id}.name`)} - ${activeImage + 1}`}
+              fill
+              sizes="100vw"
+              className="object-contain"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              previousImage();
+            }}
+            aria-label="الصورة السابقة"
+            className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 w-11 h-11 md:w-14 md:h-14 rounded-full bg-white/20 text-white text-3xl flex items-center justify-center cursor-pointer"
+          >
+            ‹
+          </button>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              nextImage();
+            }}
+            aria-label="الصورة التالية"
+            className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 w-11 h-11 md:w-14 md:h-14 rounded-full bg-white/20 text-white text-3xl flex items-center justify-center cursor-pointer"
+          >
+            ›
+          </button>
+
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 text-white text-sm">
+            {activeImage + 1} / {currentProject.images.length}
+          </div>
+        </div>
+      )}
 
       <Footar />
     </>
